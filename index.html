@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="compania"></div>
+    <div id="presidente"></div>
+    <h3>Juegos de la empresa:</h3>
+    <ul id="lista"></ul>
+    <script>
+        fetch("capcom.json").
+            then(response => response.json()).
+            then(juego => {
+                for (videojuego of juego.videojuegos) {
+                    ElementoLista = document.createElement("li");
+                    ElementoLista.innerHTML = videojuego;
+                    ElementoLista.setAttribute("style", "color:red");
+                    document.getElementById("lista").appendChild(ElementoLista)
+                }
+                ElementoNombre = document.createElement("h1");
+                ElementoNombre.innerHTML ="Compañia: "+ juego.nombre;
+                ElementoNombre.setAttribute("style", "color:blue");
+                document.getElementById("compania").appendChild(ElementoNombre);
+
+                ElementPresidente = document.createElement("h2");
+                ElementPresidente.innerHTML ="Presidente: "+ juego.presidente;
+                ElementPresidente.setAttribute("style", "color:gray");
+                document.getElementById("compania").appendChild(ElementPresidente);
+            }
+            );
+
+
+
+    </script>
+</body>
+
+</html>
